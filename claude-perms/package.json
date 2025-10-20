@@ -1,0 +1,35 @@
+{
+  "name": "claude-perms",
+  "version": "0.1.0",
+  "description": "CLI tool for managing Claude Code permissions across configuration hierarchy",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "claude-perms": "./bin/claude-perms.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "vitest",
+    "dev": "tsx src/cli.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "packageManager": "pnpm@8.0.0",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "permissions",
+    "security",
+    "config",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "zod": "^4.1.12"
+  }
+}

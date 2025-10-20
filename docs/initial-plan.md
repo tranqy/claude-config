@@ -40,15 +40,18 @@ This hybrid architecture provides both instant command-line access and intellige
 
 **Distribution Comparison:**
 ```bash
-# Node way (simple, familiar)
-npx claude-perms audit           # Works immediately
-npm install -g claude-perms      # Standard global install
+# Node way (simple, no global install needed)
+npx claude-perms audit           # Works immediately, downloads & caches on first run
+npx claude-perms@latest audit    # Always use latest version
+npx claude-perms@1.2.3 audit     # Pin to specific version
 
 # Python way (fragmented)
 pip install claude-perms         # Which pip? System? venv?
 uv tool install claude-perms     # Requires uv
 pipx install claude-perms        # Requires pipx
 ```
+
+**Key Point**: We use `npx` exclusively - no `npm install -g`, no global commands, no PATH pollution. The package is downloaded to npm's cache (`~/.npm/_npx/`) on first use and cached for subsequent runs.
 
 ### Component Breakdown
 
@@ -783,7 +786,9 @@ These skills will be considered successful when:
 
 ---
 
-*Document Version: 2.0*
+*Document Version: 2.1*
 *Last Updated: 2025-10-19*
-*Status: Architecture Updated - Node/TypeScript Hybrid Approach*
-*Change Log: v2.0 - Switched from Python to Node/TypeScript, added hybrid CLI + Skills architecture*
+*Status: Architecture Finalized - npx-only Distribution*
+*Change Log:*
+- *v2.0 - Switched from Python to Node/TypeScript, added hybrid CLI + Skills architecture*
+- *v2.1 - Clarified npx-only distribution (no global install), removed npm install -g references*
